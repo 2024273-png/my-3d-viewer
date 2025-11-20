@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 3D 모델 뷰어 (파일 열기)</title>
+
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            margin: 20px 0 10px 0;
+        }
+        #file-input-container {
+            margin-bottom: 20px;
+            /* 간단한 버튼 스타일 */
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #file-input {
+            /* 실제 파일 인풋은 숨김 */
+            display: none; 
+        }
+        model-viewer {
+            width: 80%;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #f8f8f8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 나의 3D 모델 프로젝트</h1>
+
+    <label for="file-input" id="file-input-container">
+        📁 3D 모델 파일 열기 (.glb)
+    </label>
+    <input type="file" id="file-input" accept=".glb, .gltf">
+
+    <model-viewer
+        id="model-viewer"
+        alt="3D 모델 뷰어"
+        shadow-intensity="1"
+        camera-controls
+        auto-rotate
+        ar
+    >
+    </model-viewer>
+
+    <script>
+        // 1. 필요한 HTML 요소(엘리먼트)를 찾습니다.
+        const modelViewer = document.getElementById('model-viewer');
+        const fileInput = document.getElementById('file-input');
+
+        // 2. 파일 입력(fileInput)에 'change' (파일이 변경되었을 때) 이벤트가 발생하면,
+        //    지정된 함수를 실행합니다.
+        fileInput.addEventListener('change', (event) => {
+            
+            // 3. 선택된 파일 목록에서 첫 번째 파일을 가져옵니다.
+            const file = event.target.files[0];
+
+            // 4. 파일이 정상적으로 선택되었는지 확인합니다.
+            if (file) {
+                // 5. (중요) 선택된 파일을 브라우저가 읽을 수 있는
+                //    임시 URL(Blob URL)로 변환합니다.
+                const objectURL = URL.createObjectURL(file);
+
+                // 6. 3D 뷰어(modelViewer)의 'src' 속성을
+                //    방금 만든 임시 URL로 변경합니다.
+                modelViewer.src = objectURL;
+
+                // (선택) 모델의 alt 텍스트를 파일 이름으로 변경
+                modelViewer.alt = file.name;
+            }
+        });
+    </SCript>
+
+</body>
+</html>
